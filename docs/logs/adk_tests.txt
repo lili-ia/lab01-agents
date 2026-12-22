@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/liliia/NURE/term7/ai/lab1/lab01-agents/adk-agent/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/liliia/NURE/term7/ai/lab1/lab01-agents/adk-agent
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=session, asyncio_default_test_loop_scope=function
+collecting ... collected 8 items
+
+tests/unit/test_environment.py::test_lookup PASSED                       [ 12%]
+tests/unit/test_environment.py::test_assign_windows PASSED               [ 25%]
+tests/unit/test_environment.py::test_agent_exposes_only_our_tools PASSED [ 37%]
+tests/unit/test_environment.py::test_environment_matches_manual_agent PASSED [ 50%]
+tests/integration/test_agent.py::test_agent_stream PASSED                [ 62%]
+tests/integration/test_server_e2e.py::test_adk_run_sse PASSED            [ 75%]
+tests/integration/test_server_e2e.py::test_a2a_chat_stream PASSED        [ 87%]
+tests/integration/test_server_e2e.py::test_agent_card PASSED             [100%]
+
+============================== 8 passed in 10.43s ==============================

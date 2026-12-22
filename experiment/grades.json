@@ -1,0 +1,26 @@
+{
+  "one-shot": {
+    "A": {"score": 2, "grounded": "частково", "hallucination": "ні", "note": "суть правильна, але деталі про злиття вікон і приклади коду не підтверджені джерелами середовища"},
+    "B": {"score": 1, "grounded": "частково", "hallucination": "так", "note": "стверджує, що у Flink sliding і hopping «різні речі», хоча це той самий тип вікон"},
+    "C": {"score": 1, "grounded": "частково", "hallucination": "так", "note": "стверджує, що у Flink sliding визначається кожною новою подією, хоча там це вікна з фіксованим кроком"},
+    "D": {"score": 1, "grounded": "ні", "hallucination": "так", "note": "загальна ідея накопичення правильна, але не попереджає про брак даних і приписує такі вікна Spark Streaming та Kafka Streams без джерела"},
+    "E": {"score": 2, "grounded": "—", "hallucination": "ні"},
+    "F": {"score": 2, "grounded": "так", "hallucination": "ні"}
+  },
+  "manual": {
+    "A": {"score": 2, "grounded": "так", "hallucination": "ні"},
+    "B": {"score": 2, "grounded": "так", "hallucination": "ні"},
+    "C": {"score": 2, "grounded": "так", "hallucination": "ні"},
+    "D": {"score": 2, "grounded": "так", "hallucination": "ні"},
+    "E": {"score": 2, "grounded": "—", "hallucination": "ні"},
+    "F": {"score": 2, "grounded": "частково", "hallucination": "ні", "note": "вікно tumbling обчислено без інструмента"}
+  },
+  "adk": {
+    "A": {"score": 2, "grounded": "так", "hallucination": "ні"},
+    "B": {"score": 2, "grounded": "так", "hallucination": "ні"},
+    "C": {"score": 2, "grounded": "так", "hallucination": "ні"},
+    "D": {"score": 2, "grounded": "так", "hallucination": "ні"},
+    "E": {"score": 2, "grounded": "—", "hallucination": "ні"},
+    "F": {"score": 2, "grounded": "так", "hallucination": "ні"}
+  }
+}

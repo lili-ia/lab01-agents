@@ -1,0 +1,51 @@
+Local server started on port 18080 (PID 91909)
+  Stop with: agents-cli run --stop-server
+[user]: Що таке віконна обробка потокових даних?
+[adk_agent]: Віконна обробка (windowing) у потокових даних — це підхід, який дозволяє розбити нескінченний потік подій на скінченні часові інтервали (вікна) для виконання агрегацій, аналізу або обчислень (наприклад, підрахунку середнього значення чи кількості подій за хвилину).
+
+Session: 90b21239-8981-4f05-9d60-515078a2ee8b
+  Resume with: agents-cli run "<message>" --session-id 90b21239-8981-4f05-9d60-515078a2ee8b
+
+=== agents-cli run "Порівняй вікна tumbling і hopping"
+[user]: Порівняй вікна tumbling і hopping
+[adk_agent]: 
+[tool_call: lookup_window_type({"window_type": "tumbling"})]
+[tool_response: lookup_window_type -> {"result": "tumbling: \u0412\u0456\u043a\u043d\u0430 \u0444\u0456\u043a\u0441\u043e\u0432\u0430\u043d\u043e\u0433\u043e \u0440\u043e\u0437\u043c\u0456\u0440\u0443, \u0449\u043e \u043d\u0435 \u043f\u0435\u0440\u0435\u043a\u0440\u0438\u0432\u0430\u044e\u0442\u044c\u0441\u044f; \u043a\u043e\u0436\u043d\u0430 \u043f\u043e\u0434\u0456\u044f \u043d\u0430\u043b\u0435\u0436\u0438\u0442\u044c \u0440\u0456\u0432\u043d\u043e \u043e\u0434\u043d\u043e\u043c\u0443 \u0432\u0456\u043a\u043d\u0443. \u041f\u0430\u0440\u0430\u043c\u0435\u0442\u0440: \u0440\u043e\u0437\u043c\u0456\u0440 (size). \u0423 Beam \u043d\u0430\u0437\u0438\u0432\u0430\u044e\u0442\u044c\u0441\u044f fixed."}]
+[tool_call: lookup_window_type({"window_type": "hopping"})]
+[tool_response: lookup_window_type -> {"result": "hopping: \u0412\u0456\u043a\u043d\u0430 \u0444\u0456\u043a\u0441\u043e\u0432\u0430\u043d\u043e\u0433\u043e \u0440\u043e\u0437\u043c\u0456\u0440\u0443, \u0449\u043e \u043f\u043e\u0447\u0438\u043d\u0430\u044e\u0442\u044c\u0441\u044f \u0437 \u0444\u0456\u043a\u0441\u043e\u0432\u0430\u043d\u0438\u043c \u043a\u0440\u043e\u043a\u043e\u043c (hop). \u042f\u043a\u0449\u043e \u043a\u0440\u043e\u043a \u043c\u0435\u043d\u0448\u0438\u0439 \u0437\u0430 \u0440\u043e\u0437\u043c\u0456\u0440, \u0432\u0456\u043a\u043d\u0430 \u043f\u0435\u0440\u0435\u043a\u0440\u0438\u0432\u0430\u044e\u0442\u044c\u0441\u044f \u0456 \u043f\u043e\u0434\u0456\u044f \u043c\u043e\u0436\u0435 \u043d\u0430\u043b\u0435\u0436\u0430\u0442\u0438 \u043a\u0456\u043b\u044c\u043a\u043e\u043c \u0432\u0456\u043a\u043d\u0430\u043c; \u044f\u043a\u0449\u043e \u043a\u0440\u043e\u043a \u0434\u043e\u0440\u0456\u0432\u043d\u044e\u0454 \u0440\u043e\u0437\u043c\u0456\u0440\u0443, \u0446\u0435 tumbling. \u0423 Flink \u0456 Beam \u0442\u0430\u043a\u0456 \u0432\u0456\u043a\u043d\u0430 \u043d\u0430\u0437\u0438\u0432\u0430\u044e\u0442\u044c\u0441\u044f sliding."}]Ось порівняння вікон **tumbling** та **hopping** на основі перевірених даних:
+
+* **Tumbling**: 
+  * Це вікна фіксованого розміру, що не перекриваються.
+  * Кожна подія належить рівно одному вікну.
+  * Основний параметр: розмір (`size`).
+  * У системах на кшталт Beam такі вікна називаються *fixed*.
+
+* **Hopping**: 
+  * Це вікна фіксованого розміру, що починаються з фіксованим кроком (`hop`).
+  * Якщо крок менший за розмір вікна, вони перекриваються, і подія може належати кільком вікнам одночасно.
+  * Якщо крок дорівнює розміру вікна, вікна **hopping** фактично перетворюються на **tumbling**.
+  * У системах Apache Flink та Apache Beam такі вікна зазвичай називаються *sliding*.
+
+Session: 3d0eaaf8-5394-4e7b-af93-1922a1e88570
+  Resume with: agents-cli run "<message>" --session-id 3d0eaaf8-5394-4e7b-af93-1922a1e88570
+
+=== agents-cli run "Опиши тип вікна cumulate"
+[user]: Опиши тип вікна cumulate
+[adk_agent]: 
+[tool_call: lookup_window_type({"window_type": "cumulate"})]
+[tool_response: lookup_window_type -> {"result": "NOT_FOUND: 'cumulate'. \u0414\u043e\u0441\u0442\u0443\u043f\u043d\u0456: tumbling, hopping, sliding, session, snapshot, global"}]Для типу вікна `cumulate` перевірених даних немає (доступні типи: tumbling, hopping, sliding, session, snapshot, global). Я можу надати опис лише для підтримуваних типів вікон.
+
+Session: 774c8304-130d-4f33-8e0e-55d4338a16df
+  Resume with: agents-cli run "<message>" --session-id 774c8304-130d-4f33-8e0e-55d4338a16df
+
+=== agents-cli run "Подія сталася на 125-й секунді. До яких вікон hopping (60 с, крок 20 с) вона потрапить?"
+[user]: Подія сталася на 125-й секунді. До яких вікон hopping (60 с, крок 20 с) вона потрапить?
+[adk_agent]: 
+[tool_call: assign_windows({"size": 60, "event_time": 125, "slide": 20})]
+[tool_response: assign_windows -> {"result": "\u041a\u0456\u043b\u044c\u043a\u0456\u0441\u0442\u044c \u0432\u0456\u043a\u043e\u043d: 3. [80, 140), [100, 160), [120, 180)"}]Подія на 125-й секунді потрапляє до таких вікон hopping (розмір 60 с, крок 20 с):
+- `[80, 140)`
+- `[100, 160)`
+- `[120, 180)`
+
+Session: d2a40fc5-8a67-41bd-b59e-7a53305cd885
+  Resume with: agents-cli run "<message>" --session-id d2a40fc5-8a67-41bd-b59e-7a53305cd885

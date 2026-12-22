@@ -1,0 +1,15 @@
+$ git --version
+git version 2.56.0
+$ uv --version
+uv 0.14.0 (Homebrew 2026-12-17 aarch64-apple-darwin)
+$ uv python list | grep cpython-3.12
+cpython-3.12.16-macos-aarch64-none
+$ agents-cli --version
+agents-cli, version 1.18.1
+$ code --version
+1.151.1
+$ ollama --version
+ollama version is 0.33.3
+$ git check-ignore -v manual-agent/.env adk-agent/.env
+.gitignore:1:.env	manual-agent/.env
+adk-agent/.gitignore:207:.env	adk-agent/.env
